@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# پایگاه داده محلی (هر کاربر پایگاه داده خودش را می‌سازد)
+data/*.db
+data/*.db-journal
+
+# خروجی‌های موقت تست
+reports/*.xml
+.coverage
+htmlcov/
+
+# فایل‌های سیستم‌عامل و ویرایشگر
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
