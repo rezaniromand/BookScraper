@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>وضعیت استخراج — BookScraper (نمونه اولیه)</title>
+  <link rel="stylesheet" href="../app/static/css/style.css">
+</head>
+<body>
+  <div class="proto-banner">نمونه اولیه طراحی — کتاب‌ها و عددهای این صفحه فقط برای نمایش چیدمان هستند.</div>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Book<span>Scraper</span></a>
+      <nav class="nav" aria-label="منوی اصلی">
+        <a href="index.html">داشبورد</a>
+        <a href="books.html">کتاب‌ها</a>
+        <a href="scrape-status.html" aria-current="page">وضعیت استخراج</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>وضعیت استخراج اطلاعات</h1>
+    <p class="muted">این صفحه چهار حالت ممکن پنل وضعیت را نشان می‌دهد. در برنامه نهایی، این پنل در داشبورد قرار دارد و هر ثانیه به‌روز می‌شود.</p>
+
+    <section class="panel" aria-labelledby="s1">
+      <div class="console-head"><h2 id="s1">در حال اجرا</h2><span class="badge badge--running">در حال استخراج</span></div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="width:60%"></span></div>
+      <p style="margin:0">صفحه ۲ از ۳ — ۲۵ کتاب دریافت شد</p>
+    </section>
+
+    <section class="panel" aria-labelledby="s2">
+      <div class="console-head"><h2 id="s2">موفق</h2><span class="badge badge--success">انجام شد</span></div>
+      <div class="alert alert--success" style="margin:0">۴۰ کتاب استخراج و ذخیره شد.</div>
+    </section>
+
+    <section class="panel" aria-labelledby="s3">
+      <div class="console-head"><h2 id="s3">موفق همراه با هشدار</h2><span class="badge badge--success">انجام شد</span></div>
+      <div class="alert alert--warn" style="margin:0">۳۸ کتاب ذخیره شد.
+        <ul><li>دسته‌بندی ۲ کتاب دریافت نشد.</li></ul></div>
+    </section>
+
+    <section class="panel" aria-labelledby="s4">
+      <div class="console-head"><h2 id="s4">خطا</h2><span class="badge badge--error">ناموفق</span></div>
+      <div class="alert alert--error" style="margin:0">ارتباط با سایت برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.
+        کتاب‌های ذخیره‌شده قبلی همچنان در دسترس هستند.</div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">پروژه درس توسعه نرم‌افزار — داده‌ها از books.toscrape.com (سایت تمرینی وب‌اسکرپینگ)</div></footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کتاب‌ها — BookScraper (نمونه اولیه)</title>
+  <link rel="stylesheet" href="../app/static/css/style.css">
+</head>
+<body>
+  <div class="proto-banner">نمونه اولیه طراحی — کتاب‌ها و عددهای این صفحه فقط برای نمایش چیدمان هستند.</div>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Book<span>Scraper</span></a>
+      <nav class="nav" aria-label="منوی اصلی">
+        <a href="index.html">داشبورد</a>
+        <a href="books.html" aria-current="page">کتاب‌ها</a>
+        <a href="scrape-status.html">وضعیت استخراج</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>کتاب‌ها</h1>
+    <div class="books-layout">
+      <aside class="panel filters" aria-label="جست‌وجو و فیلتر">
+        <h2>جست‌وجو و فیلتر</h2>
+        <form onsubmit="return false">
+          <div class="field"><label for="q">نام کتاب</label><input id="q" type="search" placeholder="مثلاً Attic" dir="ltr"></div>
+          <div class="field"><label for="cat">دسته‌بندی</label>
+            <select id="cat"><option>همه</option><option>Fiction</option><option>History</option><option>Mystery</option><option>Poetry</option></select></div>
+          <div class="field"><label for="rating">حداقل امتیاز</label>
+            <select id="rating"><option>همه</option><option>۱ ستاره به بالا</option><option>۳ ستاره به بالا</option><option>۴ ستاره به بالا</option></select></div>
+          <div class="field"><label for="sort">مرتب‌سازی</label>
+            <select id="sort"><option>پیش‌فرض</option><option>قیمت: ارزان به گران</option><option>قیمت: گران به ارزان</option></select></div>
+          <div class="filters-actions">
+            <button class="btn" type="submit">اعمال</button>
+            <a class="btn btn--ghost" href="books.html">پاک کردن</a>
+          </div>
+        </form>
+      </aside>
+      <section aria-label="نتایج">
+        <div class="results-bar">
+          <p class="muted" style="margin:0">۴۰ کتاب پیدا شد</p>
+          <a class="btn btn--ghost btn--small" href="#">دریافت CSV</a>
+        </div>
+        <ul class="book-grid">
+        <li class="book-card">
+          <a class="card-link" href="book.html">
+            <div class="cover cover--placeholder" aria-hidden="true">A</div>
+            <div class="book-body">
+              <h3 class="book-title">A Light in the Attic</h3>
+              <div class="book-tags"><span class="tag">Poetry</span><span class="tag tag--ok">In stock</span></div>
+              <div class="book-meta"><span class="price">£51.77</span><span class="stars" role="img" aria-label="امتیاز 3 از ۵">★★★<span class="off">★★</span></span></div>
+            </div>
+          </a>
+        </li>
+        <li class="book-card">
+          <a class="card-link" href="book.html">
+            <div class="cover cover--placeholder" aria-hidden="true">T</div>
+            <div class="book-body">
+              <h3 class="book-title">Tipping the Velvet</h3>
+              <div class="book-tags"><span class="tag">Historical Fiction</span><span class="tag tag--ok">In stock</span></div>
+              <div class="book-meta"><span class="price">£53.74</span><span class="stars" role="img" aria-label="امتیاز 1 از ۵">★<span class="off">★★★★</span></span></div>
+            </div>
+          </a>
+        </li>
+        <li class="book-card">
+          <a class="card-link" href="book.html">
+            <div class="cover cover--placeholder" aria-hidden="true">S</div>
+            <div class="book-body">
+              <h3 class="book-title">Soumission</h3>
+              <div class="book-tags"><span class="tag">Fiction</span><span class="tag tag--ok">In stock</span></div>
+              <div class="book-meta"><span class="price">£50.10</span><span class="stars" role="img" aria-label="امتیاز 1 از ۵">★<span class="off">★★★★</span></span></div>
+            </div>
+          </a>
+        </li>
+        <li class="book-card">
+          <a class="card-link" href="book.html">
+            <div class="cover cover--placeholder" aria-hidden="true">S</div>
+            <div class="book-body">
+              <h3 class="book-title">Sharp Objects</h3>
+              <div class="book-tags"><span class="tag">Mystery</span><span class="tag tag--ok">In stock</span></div>
+              <div class="book-meta"><span class="price">£47.82</span><span class="stars" role="img" aria-label="امتیاز 4 از ۵">★★★★<span class="off">★</span></span></div>
+            </div>
+          </a>
+        </li>
+        <li class="book-card">
+          <a class="card-link" href="book.html">
+            <div class="cover cover--placeholder" aria-hidden="true">S</div>
+            <div class="book-body">
+              <h3 class="book-title">Sapiens: A Brief History of Humankind</h3>
+              <div class="book-tags"><span class="tag">History</span><span class="tag tag--ok">In stock</span></div>
+              <div class="book-meta"><span class="price">£54.23</span><span class="stars" role="img" aria-label="امتیاز 5 از ۵">★★★★★<span class="off"></span></span></div>
+            </div>
+          </a>
+        </li>
+        <li class="book-card">
+          <a class="card-link" href="book.html">
+            <div class="cover cover--placeholder" aria-hidden="true">T</div>
+            <div class="book-body">
+              <h3 class="book-title">The Requiem Red</h3>
+              <div class="book-tags"><span class="tag">Young Adult</span><span class="tag tag--ok">In stock</span></div>
+              <div class="book-meta"><span class="price">£22.65</span><span class="stars" role="img" aria-label="امتیاز 1 از ۵">★<span class="off">★★★★</span></span></div>
+            </div>
+          </a>
+        </li>
+        <li class="book-card">
+          <a class="card-link" href="book.html">
+            <div class="cover cover--placeholder" aria-hidden="true">T</div>
+            <div class="book-body">
+              <h3 class="book-title">The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull</h3>
+              <div class="book-tags"><span class="tag">Default</span><span class="tag tag--ok">In stock</span></div>
+              <div class="book-meta"><span class="price">£17.93</span><span class="stars" role="img" aria-label="امتیاز 3 از ۵">★★★<span class="off">★★</span></span></div>
+            </div>
+          </a>
+        </li>
+        <li class="book-card">
+          <a class="card-link" href="book.html">
+            <div class="cover cover--placeholder" aria-hidden="true">T</div>
+            <div class="book-body">
+              <h3 class="book-title">The Boys in the Boat: Nine Americans and Their Epic Quest for Gold</h3>
+              <div class="book-tags"><span class="tag">Default</span><span class="tag tag--out">Out of stock</span></div>
+              <div class="book-meta"><span class="price">£22.60</span><span class="stars" role="img" aria-label="امتیاز 4 از ۵">★★★★<span class="off">★</span></span></div>
+            </div>
+          </a>
+        </li>
+        </ul>
+        <nav class="pagination" aria-label="صفحه‌بندی">
+          <span class="muted">قبلی</span><span class="current">صفحه ۱ از ۵</span><a href="#">بعدی</a>
+        </nav>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container">پروژه درس توسعه نرم‌افزار — داده‌ها از books.toscrape.com (سایت تمرینی وب‌اسکرپینگ)</div></footer>
+</body>
+</html>
