@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>داشبورد — BookScraper (نمونه اولیه)</title>
+  <link rel="stylesheet" href="../app/static/css/style.css">
+</head>
+<body>
+  <div class="proto-banner">نمونه اولیه طراحی — کتاب‌ها و عددهای این صفحه فقط برای نمایش چیدمان هستند.</div>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Book<span>Scraper</span></a>
+      <nav class="nav" aria-label="منوی اصلی">
+        <a href="index.html" aria-current="page">داشبورد</a>
+        <a href="books.html">کتاب‌ها</a>
+        <a href="scrape-status.html">وضعیت استخراج</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>داشبورد</h1>
+    <dl class="ledger">
+      <div><dt>کتاب‌های ذخیره‌شده</dt><dd>40</dd></div>
+      <div><dt>دسته‌بندی‌ها</dt><dd>6</dd></div>
+      <div><dt>میانگین قیمت</dt><dd class="ltr">£35.20</dd></div>
+      <div><dt>آخرین استخراج</dt><dd class="small-value ltr">2026-11-26 12:53</dd></div>
+    </dl>
+    <section class="panel" aria-labelledby="scrape-title">
+      <div class="console-head">
+        <h2 id="scrape-title">استخراج اطلاعات از وب</h2>
+        <span class="badge">آماده</span>
+      </div>
+      <p class="muted">هر صفحه سایت ۲۰ کتاب دارد. برنامه بین درخواست‌ها مکث می‌کند تا به سایت فشار نیاید.</p>
+      <form class="inline-form" onsubmit="return false">
+        <div class="field">
+          <label for="pages">تعداد صفحات</label>
+          <select id="pages"><option>۱ صفحه (۲۰ کتاب)</option><option selected>۲ صفحه (۴۰ کتاب)</option><option>۵ صفحه (۱۰۰ کتاب)</option></select>
+        </div>
+        <button class="btn" type="submit">شروع استخراج</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>کتاب‌های ذخیره‌شده</h2>
+      <p class="muted">داده‌های ذخیره‌شده بدون اینترنت هم قابل مشاهده‌اند.</p>
+      <a class="btn btn--ghost" href="books.html">مشاهده فهرست کتاب‌ها</a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">پروژه درس توسعه نرم‌افزار — داده‌ها از books.toscrape.com (سایت تمرینی وب‌اسکرپینگ)</div></footer>
+</body>
+</html>
