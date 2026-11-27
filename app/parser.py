@@ -15,6 +15,11 @@ RATING_WORDS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
 UNKNOWN_AVAILABILITY = "Unknown"
 
 
+def is_http_url(url):
+    """فقط آدرس‌های http و https مجاز هستند (جلوی لینک‌هایی مثل javascript: را می‌گیرد)."""
+    return str(url or "").strip().lower().startswith(("http://", "https://"))
+
+
 def rating_to_number(text):
     """رتبه متنی را به عدد ۰ تا ۵ تبدیل می‌کند ('Three' -> 3). مقدار نامعتبر -> 0."""
     if not text:
@@ -55,8 +60,11 @@ def validate_book(book):
     problems = []
     if not str(book.get("title") or "").strip():
         problems.append("عنوان وجود ندارد")
-    if not str(book.get("product_url") or "").strip():
+    product_url = str(book.get("product_url") or "").strip()
+    if not product_url:
         problems.append("لینک کتاب وجود ندارد")
+    elif not is_http_url(product_url):
+        problems.append("لینک کتاب نامعتبر است")
     price = book.get("price")
     if not isinstance(price, (int, float)) or isinstance(price, bool) or price < 0:
         problems.append("قیمت نامعتبر است")
@@ -90,6 +98,9 @@ def _parse_pod(pod, page_url):
 
     image = pod.select_one("img")
     image_src = image.get("src") if image is not None else ""
+    image_url = urljoin(page_url, image_src) if image_src else ""
+    if not is_http_url(image_url):
+        image_url = ""
 
     return {
         "title": title,
@@ -97,7 +108,7 @@ def _parse_pod(pod, page_url):
         "rating": rating_to_number(rating_word),
         "availability": availability,
         "in_stock": in_stock,
-        "image_url": urljoin(page_url, image_src) if image_src else "",
+        "image_url": image_url,
         "product_url": urljoin(page_url, href) if href else "",
         "category": None,
     }
