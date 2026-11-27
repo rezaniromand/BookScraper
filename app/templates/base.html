@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} — BookScraper</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="{{ url_for('main.index') }}">Book<span>Scraper</span></a>
+      <nav class="nav" aria-label="منوی اصلی">
+        <a href="{{ url_for('main.index') }}"{% if request.endpoint == 'main.index' %} aria-current="page"{% endif %}>داشبورد</a>
+        <a href="{{ url_for('main.books') }}"{% if request.endpoint in ('main.books', 'main.book_detail') %} aria-current="page"{% endif %}>کتاب‌ها</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">پروژه درس توسعه نرم‌افزار — داده‌ها از books.toscrape.com (سایت تمرینی وب‌اسکرپینگ)</div>
+  </footer>
+
+  <script>
+    // اگر تصویر کتاب بارگذاری نشد (مثلاً بدون اینترنت)، حرف اول عنوان نمایش داده می‌شود
+    document.addEventListener("error", function (event) {
+      var img = event.target;
+      if (!(img instanceof HTMLImageElement) || img.dataset.fallback === undefined) return;
+      var span = document.createElement("span");
+      span.className = "cover-fallback";
+      span.textContent = img.dataset.fallback;
+      img.replaceWith(span);
+    }, true);
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

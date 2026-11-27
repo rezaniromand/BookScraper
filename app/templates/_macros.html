@@ -1,0 +1,35 @@
+{# اجزای تکراری: ستاره‌ها، تصویر و کارت کتاب #}
+{% macro stars(n) -%}
+<span class="stars" role="img" aria-label="امتیاز {{ n }} از ۵">{{ "★" * n }}<span class="off">{{ "★" * (5 - n) }}</span></span>
+{%- endmacro %}
+
+{% macro availability_tag(book) -%}
+<span class="tag {{ 'tag--ok' if book.in_stock else 'tag--out' }}" data-testid="book-availability">{{ book.availability }}</span>
+{%- endmacro %}
+
+{% macro cover_image(book) -%}
+{% if book.image_url -%}
+<img src="{{ book.image_url }}" alt="" loading="lazy" data-fallback="{{ book.title[:1] }}">
+{%- else -%}
+<span class="cover-fallback">{{ book.title[:1] }}</span>
+{%- endif %}
+{%- endmacro %}
+
+{% macro book_card(book) %}
+<li class="book-card" data-testid="book-card">
+  <a class="card-link" href="{{ url_for('main.book_detail', book_id=book.id) }}">
+    <div class="cover">{{ cover_image(book) }}</div>
+    <div class="book-body">
+      <h3 class="book-title" data-testid="book-title" title="{{ book.title }}">{{ book.title }}</h3>
+      <div class="book-tags">
+        <span class="tag" data-testid="book-category">{{ book.category or 'بدون دسته‌بندی' }}</span>
+        {{ availability_tag(book) }}
+      </div>
+      <div class="book-meta">
+        <span class="price" data-testid="book-price">£{{ '%.2f'|format(book.price) }}</span>
+        {{ stars(book.rating) }}
+      </div>
+    </div>
+  </a>
+</li>
+{% endmacro %}

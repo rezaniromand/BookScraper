@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import stars, availability_tag, cover_image %}
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('main.index') }}">داشبورد</a> / <a href="{{ url_for('main.books') }}">کتاب‌ها</a> / جزئیات</p>
+
+<div class="detail">
+  <div class="cover">{{ cover_image(book) }}</div>
+  <div>
+    <h1 class="detail-title" data-testid="detail-title">{{ book.title }}</h1>
+    <dl class="facts">
+      <dt>قیمت</dt><dd class="ltr" data-testid="detail-price">£{{ '%.2f'|format(book.price) }}</dd>
+      <dt>امتیاز</dt><dd>{{ stars(book.rating) }}</dd>
+      <dt>موجودی</dt><dd>{{ availability_tag(book) }}</dd>
+      <dt>دسته‌بندی</dt><dd class="ltr" data-testid="detail-category">{{ book.category or 'بدون دسته‌بندی' }}</dd>
+      <dt>آخرین استخراج</dt><dd class="ltr">{{ book.scraped_at }}</dd>
+      <dt>لینک صفحه کتاب</dt>
+      <dd class="ltr"><a href="{{ book.product_url }}" target="_blank" rel="noopener noreferrer">{{ book.product_url }}</a></dd>
+    </dl>
+    <p style="margin-top:24px"><a class="btn btn--ghost" href="{{ url_for('main.books') }}">بازگشت به فهرست</a></p>
+  </div>
+</div>
+{% endblock %}

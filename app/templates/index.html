@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}داشبورد{% endblock %}
+
+{% block content %}
+<h1>داشبورد</h1>
+
+<dl class="ledger" data-testid="stats">
+  <div><dt>کتاب‌های ذخیره‌شده</dt><dd id="stat-total" data-testid="stat-total">{{ stats.total }}</dd></div>
+  <div><dt>دسته‌بندی‌ها</dt><dd id="stat-categories" data-testid="stat-categories">{{ stats.categories }}</dd></div>
+  <div><dt>میانگین قیمت</dt><dd class="ltr" id="stat-avg">{% if stats.avg_price is not none %}£{{ '%.2f'|format(stats.avg_price) }}{% else %}—{% endif %}</dd></div>
+  <div><dt>آخرین استخراج</dt><dd class="small-value ltr" id="stat-last">{{ stats.last_scraped or '—' }}</dd></div>
+</dl>
+
+<section class="panel" aria-labelledby="scrape-title">
+  <div class="console-head">
+    <h2 id="scrape-title">استخراج اطلاعات از وب</h2>
+    <span class="badge" id="scrape-badge" data-testid="scrape-badge">آماده</span>
+  </div>
+  <p class="muted">هر صفحه سایت ۲۰ کتاب دارد. برنامه بین درخواست‌ها مکث می‌کند تا به سایت فشار نیاید.
+    اطلاعات قبلاً ذخیره‌شده بدون اینترنت هم قابل مشاهده است.</p>
+
+  <form class="inline-form" id="scrape-form" data-testid="scrape-form"
+        data-start-url="{{ url_for('main.start_scrape') }}"
+        data-status-url="{{ url_for('main.scrape_status') }}"
+        data-books-url="{{ url_for('main.books') }}">
+    <div class="field">
+      <label for="pages">تعداد صفحات</label>
+      <select id="pages" name="pages" data-testid="pages-select">
+        {% for value, label in page_choices %}
+        <option value="{{ value }}"{% if value == 2 %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn" type="submit" id="scrape-button" data-testid="scrape-button">شروع استخراج</button>
+  </form>
+
+  <div class="progress" id="scrape-progress" role="progressbar" aria-label="پیشرفت استخراج"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+  <p class="muted" id="scrape-message" data-testid="scrape-message" aria-live="polite"></p>
+  <div class="alert alert--success" id="scrape-success" data-testid="scrape-success" hidden></div>
+  <div class="alert alert--warn" id="scrape-warnings" data-testid="scrape-warnings" hidden></div>
+  <div class="alert alert--error" id="scrape-error" data-testid="scrape-error" role="alert" hidden></div>
+</section>
+
+<section class="panel">
+  <h2>کتاب‌های ذخیره‌شده</h2>
+  <p class="muted">جست‌وجو، فیلتر و مرتب‌سازی روی اطلاعات ذخیره‌شده انجام می‌شود و به اینترنت نیازی ندارد.</p>
+  <a class="btn btn--ghost" href="{{ url_for('main.books') }}" data-testid="books-link">مشاهده فهرست کتاب‌ها</a>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scrape.js') }}"></script>
+{% endblock %}

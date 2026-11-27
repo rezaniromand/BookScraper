@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from "_macros.html" import book_card %}
+{% block title %}کتاب‌ها{% endblock %}
+
+{% macro page_url(n) -%}
+{{ url_for('main.books', q=filters.q or None, category=filters.category or None, rating=filters.rating or None, sort=filters.sort or None, page=n) }}
+{%- endmacro %}
+
+{% block content %}
+<h1>کتاب‌ها</h1>
+
+<div class="books-layout">
+  <aside class="panel filters" aria-label="جست‌وجو و فیلتر">
+    <h2>جست‌وجو و فیلتر</h2>
+    <form method="get" action="{{ url_for('main.books') }}" data-testid="filter-form">
+      <div class="field">
+        <label for="q">نام کتاب</label>
+        <input id="q" name="q" type="search" dir="ltr" value="{{ filters.q }}" placeholder="مثلاً Attic" data-testid="search-input">
+      </div>
+      <div class="field">
+        <label for="category">دسته‌بندی</label>
+        <select id="category" name="category" data-testid="category-select">
+          <option value="">همه</option>
+          {% for name in categories %}
+          <option value="{{ name }}"{% if name == filters.category %} selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="rating">حداقل امتیاز</label>
+        <select id="rating" name="rating" data-testid="rating-select">
+          <option value="0">همه</option>
+          {% for n in (1, 2, 3, 4, 5) %}
+          <option value="{{ n }}"{% if n == filters.rating %} selected{% endif %}>{{ n }} ستاره به بالا</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="sort">مرتب‌سازی</label>
+        <select id="sort" name="sort" data-testid="sort-select">
+          {% for value, label in sort_choices.items() %}
+          <option value="{{ value }}"{% if value == filters.sort %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filters-actions">
+        <button class="btn" type="submit" data-testid="apply-filters">اعمال</button>
+        <a class="btn btn--ghost" href="{{ url_for('main.books') }}" data-testid="clear-filters">پاک کردن</a>
+      </div>
+    </form>
+  </aside>
+
+  <section aria-label="نتایج">
+    {% if total_saved == 0 %}
+    <div class="empty" data-testid="empty-state">
+      <h2>هنوز کتابی ذخیره نشده</h2>
+      <p class="muted">از داشبورد استخراج اطلاعات را شروع کنید.</p>
+      <a class="btn" href="{{ url_for('main.index') }}">رفتن به داشبورد</a>
+    </div>
+    {% else %}
+    <div class="results-bar">
+      <p class="muted" style="margin:0" data-testid="results-count">{{ page.total }} کتاب پیدا شد</p>
+      {% if page.total %}
+      <a class="btn btn--ghost btn--small" data-testid="export-link"
+         href="{{ url_for('main.export_csv', q=filters.q or None, category=filters.category or None, rating=filters.rating or None, sort=filters.sort or None) }}">دریافت CSV</a>
+      {% endif %}
+    </div>
+
+    {% if page.total == 0 %}
+    <div class="empty" data-testid="empty-state">
+      <h2>نتیجه‌ای پیدا نشد</h2>
+      <p class="muted">شرط‌های جست‌وجو یا فیلتر را تغییر دهید.</p>
+      <a class="btn btn--ghost" href="{{ url_for('main.books') }}">پاک کردن فیلترها</a>
+    </div>
+    {% else %}
+    <ul class="book-grid" data-testid="book-grid">
+      {% for book in page["items"] %}{{ book_card(book) }}{% endfor %}
+    </ul>
+    {% if page.pages > 1 %}
+    <nav class="pagination" aria-label="صفحه‌بندی" data-testid="pagination">
+      {% if page.page > 1 %}<a href="{{ page_url(page.page - 1) }}">قبلی</a>{% else %}<span class="muted">قبلی</span>{% endif %}
+      <span class="current">صفحه {{ page.page }} از {{ page.pages }}</span>
+      {% if page.page < page.pages %}<a href="{{ page_url(page.page + 1) }}">بعدی</a>{% else %}<span class="muted">بعدی</span>{% endif %}
+    </nav>
+    {% endif %}
+    {% endif %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
