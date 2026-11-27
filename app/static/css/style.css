@@ -353,3 +353,6 @@ input[type="text"], input[type="search"], select {
 /* ---------- موارد تکمیلی برنامه (نه Prototype) ---------- */
 .progress[hidden] { display: none; }
 .cover-fallback { color: var(--green-700); font-weight: 700; font-size: 2.25rem; direction: ltr; }
+
+/* مقدارهای چپ‌به‌راست (قیمت، تاریخ، لینک) در ستون راست‌چین هم به راست بچسبند */
+.ledger dd, .facts dd { text-align: right; }
