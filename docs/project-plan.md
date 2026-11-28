@@ -53,17 +53,17 @@
 
 | مرحله | کار | Branch | وضعیت |
 |---|---|---|---|
-| ۱ | تحلیل و مستندات اولیه | `main` | برنامه‌ریزی‌شده |
-| ۲ | Prototype رابط کاربری | `feature/prototype` | برنامه‌ریزی‌شده |
-| ۳ | Scraper و Parser | `feature/book-scraper` | برنامه‌ریزی‌شده |
-| ۴ | پایگاه داده SQLite | `feature/database` | برنامه‌ریزی‌شده |
-| ۵ | جست‌وجو | `feature/search` | برنامه‌ریزی‌شده |
-| ۶ | فیلتر و مرتب‌سازی | `feature/filter` | برنامه‌ریزی‌شده |
-| ۷ | خروجی CSV | `feature/export` | برنامه‌ریزی‌شده |
-| ۸ | وب‌اپلیکیشن (Flask + رابط کاربری) | `feature/web-app` | برنامه‌ریزی‌شده |
-| ۹ | تست‌های واحد | `test/unit-tests` | برنامه‌ریزی‌شده |
-| ۱۰ | سه سناریوی E2E | `test/e2e-tests` | برنامه‌ریزی‌شده |
-| ۱۱ | مستندات نهایی و گزارش | `main` | برنامه‌ریزی‌شده |
+| ۱ | تحلیل و مستندات اولیه | `main` | انجام شد |
+| ۲ | Prototype رابط کاربری | `feature/prototype` | انجام شد |
+| ۳ | Scraper و Parser | `feature/book-scraper` | انجام شد |
+| ۴ | پایگاه داده SQLite | `feature/database` | انجام شد |
+| ۵ | جست‌وجو | `feature/search` | انجام شد |
+| ۶ | فیلتر و مرتب‌سازی | `feature/filter` | انجام شد |
+| ۷ | خروجی CSV | `feature/export` | انجام شد |
+| ۸ | وب‌اپلیکیشن (Flask + رابط کاربری) | `feature/web-app` | انجام شد |
+| ۹ | تست‌های واحد | `test/unit-tests` | انجام شد |
+| ۱۰ | سه سناریوی E2E | `test/e2e-tests` | انجام شد |
+| ۱۱ | مستندات نهایی و گزارش‌های خودکار | `docs/final-reports` | انجام شد |
 
 قواعد Git: هر قابلیت در Branch جدا، Commit به‌صورت Conventional Commits، ادغام با `--no-ff`
 (تا در GitHub Desktop مسیر Branchها دیده شود)، بدون force push و بدون حذف تاریخچه.
