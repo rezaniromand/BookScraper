@@ -140,7 +140,9 @@ def topic_table(results):
     groups = group_functions(results)
     lines = ["| موضوع الزامی | تعداد تابع تست | تعداد حالت اجراشده | Pass | Fail |", "|---|---|---|---|---|"]
     for title, patterns in REQUIRED_TOPICS:
-        funcs = [k for k in groups if any(re.search(p, f"{k[0]}::{k[1]}") for p in patterns)]
+        # الگوهای بدون ^ فقط با «نام تابع» (بعد از ::) مقایسه می‌شوند، نه با نام فایل
+        funcs = [k for k in groups
+                 if any(re.search(p if p.startswith("^") else "::" + p, f"{k[0]}::{k[1]}") for p in patterns)]
         cases = [c for k in funcs for c in groups[k]]
         passed = sum(c["status"] == "Pass" for c in cases)
         lines.append(f"| {title} | {len(funcs)} | {len(cases)} | {passed} | {len(cases) - passed} |")
