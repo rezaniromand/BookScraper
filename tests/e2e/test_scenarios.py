@@ -42,8 +42,11 @@ def test_scenario_1_successful_scrape(live_app, page, screenshot, record_propert
     saved = live_app.db.get_all_books()
     assert [b["title"] for b in saved] == [b["title"] for b in live_app.site.books[:40]]
     assert {b["category"] for b in saved} == {"Poetry", "Fiction", "Mystery"}
-    listing_hits = [h for h in live_app.site.hits if "/book-" not in h and "media" not in h]
+    hits = live_app.site.hits
+    listing_hits = [h for h in hits if re.fullmatch(r"/|/catalogue/page-\d+\.html", h)]
+    detail_hits = [h for h in hits if re.fullmatch(r"/catalogue/book-\d+/index\.html", h)]
     assert len(listing_hits) == 2  # دقیقاً ۲ صفحه فهرست (صفحه‌بندی دنبال شد)
+    assert len(detail_hits) == 40  # برای هر کتاب یک صفحه جزئیات (دسته‌بندی)
 
     # ۵. کتاب‌ها در صفحه نمایش داده می‌شوند
     page.get_by_test_id("view-books-link").click()
@@ -56,7 +59,7 @@ def test_scenario_1_successful_scrape(live_app, page, screenshot, record_propert
     screenshot("e2e-1-books-list")
 
     record_property("نتیجه", f"{len(saved)} کتاب ذخیره و نمایش داده شد؛ {len(listing_hits)} صفحه فهرست و "
-                    f"{len(live_app.site.hits) - len(listing_hits)} صفحه جزئیات/تصویر درخواست شد")
+                    f"{len(detail_hits)} صفحه جزئیات از سایت جعلی درخواست شد")
 
 
 # ============================================================
