@@ -168,12 +168,18 @@ def history_table():
             continue
         for commit in run(["git", "rev-list", "--no-merges", f"{sha}^1..{sha}^2"]).stdout.split():
             branch_of[commit] = name.group(1)
+    current_branch = run(["git", "rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip()
     log = run(["git", "log", "--reverse", "--no-merges", "--date=format:%Y-%m-%d %H:%M",
                "--format=%H%x09%h%x09%ad%x09%s"]).stdout.strip().splitlines()
     lines = ["| # | Commit | تاریخ | Branch | پیام Commit | توضیحات |", "|---|---|---|---|---|---|"]
     for i, line in enumerate(log, start=1):
         full, short, date, subject = line.split("\t", 3)
-        lines.append(f"| {i} | `{short}` | {date} | `{branch_of.get(full, 'main')}` | `{subject}` | {DESCRIPTIONS.get(subject, '—')} |")
+        branch = branch_of.get(full)
+        if branch is None:
+            # Commit مستقیم روی main؛ یا هنوز ادغام‌نشده روی Branch فعلی
+            on_main = run(["git", "merge-base", "--is-ancestor", full, "main"]).returncode == 0
+            branch = "main" if on_main else current_branch
+        lines.append(f"| {i} | `{short}` | {date} | `{branch}` | `{subject}` | {DESCRIPTIONS.get(subject, '—')} |")
     merges_count = len(merges)
     lines.append("")
     lines.append(f"> علاوه بر {len(log)} Commit بالا، {merges_count} Merge Commit (ادغام Branchها با `main`) در تاریخچه وجود دارد که در جدول نیامده‌اند. "
