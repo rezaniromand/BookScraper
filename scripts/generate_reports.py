@@ -185,7 +185,7 @@ def history_table():
     merges_count = len(merges)
     lines.append("")
     lines.append(f"> علاوه بر {len(log)} Commit بالا، {merges_count} Merge Commit (ادغام Branchها با `main`) در تاریخچه وجود دارد که در جدول نیامده‌اند. "
-                 "Commit نهایی که همین گزارش را ثبت کرده، طبیعتاً در جدولی که خودش را می‌سازد دیده نمی‌شود؛ برای فهرست کامل `git log --oneline --graph` را اجرا کنید.")
+                 "Commitهای نهایی که همین گزارش‌ها را ثبت کرده‌اند طبیعتاً در جدولی که خودشان می‌سازند دیده نمی‌شوند؛ برای فهرست کامل `git log --oneline --graph` را اجرا کنید.")
     return "\n".join(lines)
 
 
