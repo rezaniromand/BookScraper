@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
+from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 from werkzeug.serving import make_server
 
@@ -74,10 +75,29 @@ def seeded_app(live_app):
     return live_app
 
 
+def launch_browser(playwright):
+    """
+    ابتدا Google Chrome نصب‌شده روی سیستم را اجرا می‌کند (channel="chrome")؛ نیازی به دانلود مرورگر نیست.
+    اگر Chrome نصب نبود، به Chromium همراه Playwright (python -m playwright install chromium) برمی‌گردد.
+    """
+    try:
+        return playwright.chromium.launch(channel="chrome")
+    except PlaywrightError as chrome_error:
+        try:
+            return playwright.chromium.launch()
+        except PlaywrightError as chromium_error:
+            raise RuntimeError(
+                "هیچ مرورگری برای E2E پیدا نشد. Google Chrome را نصب کنید یا "
+                "'python -m playwright install chromium' را اجرا کنید.\n"
+                f"Chrome: {str(chrome_error).splitlines()[0]}\n"
+                f"Chromium: {str(chromium_error).splitlines()[0]}"
+            ) from chromium_error
+
+
 @pytest.fixture(scope="session")
 def browser():
     with sync_playwright() as playwright:
-        chromium = playwright.chromium.launch()
+        chromium = launch_browser(playwright)
         yield chromium
         chromium.close()
 
